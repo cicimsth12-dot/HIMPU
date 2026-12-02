@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Tes AI HIMPU</title>
+</head>
+
+<body>
+    <h2>Tes Asisten AI HIMPU</h2>
+
+    <input type="text" id="pesan" placeholder="Tulis pertanyaan matematika...">
+
+    <button onclick="kirimPesan()">Kirim</button>
+
+    <p id="hasil">Jawaban AI akan muncul di sini.</p>
+
+    <script>
+        async function kirimPesan() {
+            const pesan = document.getElementById("pesan").value;
+            const hasil = document.getElementById("hasil");
+
+            hasil.textContent = "AI sedang berpikir...";
+
+            try {
+                const response = await fetch("http://localhost:3000/api/chat", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        message: pesan
+                    })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.error || "Terjadi kesalahan");
+                }
+
+                hasil.textContent = data.reply;
+            } catch (error) {
+                hasil.textContent = "Error: " + error.message;
+            }
+        }
+    </script>
+</body>
+
+</html>

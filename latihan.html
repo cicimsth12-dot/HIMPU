@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latihan Soal | HIMPU</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <h1>HIMPU - Dunia Himpunan 🌸</h1>
+        <p>Uji pemahamanmu tentang Himpunan!</p>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+            <span class="tag">LATIHAN MANDIRI</span>
+            <h1>Yuk, Kerjakan Latihan! 📝</h1>
+            <p>
+                Jawablah setiap pertanyaan dengan teliti.
+                Pilih satu jawaban yang menurutmu paling tepat.
+            </p>
+        </section>
+
+        <section class="progress-container">
+            <h2>Petunjuk Pengerjaan</h2>
+            <p>1. Bacalah soal dengan cermat.</p>
+            <p>2. Pilih salah satu jawaban A, B, C, atau D.</p>
+            <p>3. Tekan tombol Periksa Jawaban.</p>
+            <p>4. Lihat hasil dan pembahasan setelah menjawab.</p>
+        </section>
+
+        <section class="area-kuis">
+            <h2 id="nomor-soal">Soal 1 dari 10</h2>
+
+            <div class="progress-bar">
+                <div id="progress-isi" style="width: 10%"></div>
+            </div>
+
+            <h3 id="pertanyaan"></h3>
+
+            <div id="pilihan-jawaban"></div>
+
+            <div id="pembahasan" hidden></div>
+
+            <button id="tombol-periksa" onclick="periksaJawaban()">
+                Periksa Jawaban
+            </button>
+
+            <button id="tombol-berikutnya" onclick="soalBerikutnya()" hidden>
+                Soal Berikutnya →
+            </button>
+        </section>
+
+        <section class="hasil-terakhir" id="hasil-akhir" hidden>
+            <h2>Hasil Latihan Kamu 🎉</h2>
+            <h3 id="nilai-akhir"></h3>
+            <p id="pesan-hasil"></p>
+            <p id="jumlah-benar"></p>
+
+            <button onclick="ulangLatihan()" class="tombol-reset">
+                Ulangi Latihan
+            </button>
+
+            <div class="navigasi-tombol">
+                <a href="contoh.html" class="tombol-navigasi tombol-contoh">
+                    ← Kembali ke Contoh Soal
+                </a>
+
+                <a href="index.html" class="tombol-navigasi tombol-utama">
+                    🏠 Kembali ke Halaman Utama
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>HIMPU | Media Pembelajaran Matematika SMP</p>
+        <p>Belajar Himpunan dengan Mudah dan Menyenangkan</p>
+    </footer>
+
+    <script>
+        const daftarSoal = [
+            {
+                soal: "Apa yang dimaksud dengan Himpunan?",
+                pilihan: [
+                    "Kumpulan benda yang tidak jelas",
+                    "Kumpulan objek yang dapat didefinisikan dengan jelas",
+                    "Kumpulan angka saja",
+                    "Kumpulan benda yang jumlahnya selalu sama"
+                ],
+                jawaban: 1,
+                pembahasan: "Himpunan adalah kumpulan objek yang dapat ditentukan dengan jelas apakah suatu objek termasuk anggotanya atau bukan."
+            },
+            {
+                soal: "Manakah yang merupakan Himpunan bilangan genap kurang dari 10?",
+                pilihan: [
+                    "{1, 3, 5, 7, 9}",
+                    "{2, 4, 6, 8}",
+                    "{2, 4, 6, 8, 10}",
+                    "{1, 2, 3, 4}"
+                ],
+                jawaban: 1,
+                pembahasan: "Bilangan genap positif yang kurang dari 10 adalah 2, 4, 6, dan 8."
+            },
+            {
+                soal: "Jika A = {1, 2, 3, 4}, maka 3 ... A.",
+                pilihan: ["∉", "=", "∈", "⊂"],
+                jawaban: 2,
+                pembahasan: "Simbol ∈ berarti merupakan anggota. Karena 3 terdapat di dalam A, maka 3 ∈ A."
+            },
+            {
+                soal: "Himpunan yang tidak memiliki anggota disebut ...",
+                pilihan: [
+                    "Himpunan semesta",
+                    "Himpunan kosong",
+                    "Himpunan bagian",
+                    "Himpunan berhingga"
+                ],
+                jawaban: 1,
+                pembahasan: "Himpunan kosong adalah himpunan yang tidak mempunyai anggota, dilambangkan ∅."
+            },
+            {
+                soal: "Diketahui A = {1, 2} dan B = {1, 2, 3}. Hubungan kedua Himpunan tersebut adalah ...",
+                pilihan: [
+                    "A = B",
+                    "A ⊂ B",
+                    "B ⊂ A",
+                    "A ∩ B = ∅"
+                ],
+                jawaban: 1,
+                pembahasan: "Semua anggota A terdapat di dalam B. Jadi A merupakan himpunan bagian dari B."
+            },
+            {
+                soal: "Diketahui A = {1, 2, 3} dan B = {3, 4, 5}. Hasil A ∪ B adalah ...",
+                pilihan: [
+                    "{3}",
+                    "{1, 2}",
+                    "{1, 2, 3, 4, 5}",
+                    "{4, 5}"
+                ],
+                jawaban: 2,
+                pembahasan: "Gabungan mengambil seluruh anggota A dan B tanpa mengulang anggota yang sama."
+            },
+            {
+                soal: "Diketahui A = {1, 2, 3, 4} dan B = {3, 4, 5}. Hasil A ∩ B adalah ...",
+                pilihan: [
+                    "{1, 2}",
+                    "{3, 4}",
+                    "{1, 2, 3, 4, 5}",
+                    "{5}"
+                ],
+                jawaban: 1,
+                pembahasan: "Irisan adalah anggota yang sama-sama terdapat di dalam A dan B, yaitu 3 dan 4."
+            },
+            {
+                soal: "Diketahui A = {1, 2, 3, 4} dan B = {3, 4, 5}. Hasil A − B adalah ...",
+                pilihan: [
+                    "{3, 4}",
+                    "{5}",
+                    "{1, 2}",
+                    "{1, 2, 3, 4, 5}"
+                ],
+                jawaban: 2,
+                pembahasan: "A − B adalah anggota A yang tidak terdapat di B, yaitu 1 dan 2."
+            },
+            {
+                soal: "Diagram yang digunakan untuk menggambarkan hubungan antarhimpunan disebut ...",
+                pilihan: [
+                    "Diagram batang",
+                    "Diagram garis",
+                    "Diagram lingkaran",
+                    "Diagram Venn"
+                ],
+                jawaban: 3,
+                pembahasan: "Diagram Venn menggunakan bentuk lingkaran untuk menggambarkan himpunan."
+            },
+            {
+                soal: "Jika A = {2, 4, 6, 8}, banyak anggota A adalah ...",
+                pilihan: ["2", "3", "4", "5"],
+                jawaban: 2,
+                pembahasan: "Anggota A adalah 2, 4, 6, dan 8. Jadi banyak anggota A adalah 4."
+            }
+        ];
+
+        let nomorSekarang = 0;
+        let jumlahBenar = 0;
+        let sudahMenjawab = false;
+        let pilihanSiswa = null;
+
+        function tampilkanSoal() {
+            const soal = daftarSoal[nomorSekarang];
+
+            document.getElementById("nomor-soal").textContent =
+                `Soal ${nomorSekarang + 1} dari ${daftarSoal.length}`;
+
+            document.getElementById("progress-isi").style.width =
+                `${((nomorSekarang + 1) / daftarSoal.length) * 100}%`;
+
+            document.getElementById("pertanyaan").textContent = soal.soal;
+
+            const tempatPilihan =
+                document.getElementById("pilihan-jawaban");
+
+            tempatPilihan.innerHTML = "";
+
+            soal.pilihan.forEach((pilihan, index) => {
+                const tombol = document.createElement("button");
+
+                tombol.className = "pilihan-kuis";
+                tombol.textContent =
+                    `${String.fromCharCode(65 + index)}. ${pilihan}`;
+
+                tombol.type = "button";
+
+                tombol.onclick = function () {
+                    if (sudahMenjawab) return;
+
+                    pilihanSiswa = index;
+
+                    document.querySelectorAll(".pilihan-kuis")
+                        .forEach(item => {
+                            item.style.border = "none";
+                        });
+
+                    tombol.style.border = "2px solid #A7C7E7";
+                };
+
+                tempatPilihan.appendChild(tombol);
+            });
+
+            document.getElementById("pembahasan").hidden = true;
+            document.getElementById("tombol-periksa").hidden = false;
+            document.getElementById("tombol-berikutnya").hidden = true;
+
+            pilihanSiswa = null;
+            sudahMenjawab = false;
+        }
+
+        function periksaJawaban() {
+            if (sudahMenjawab) return;
+
+            if (pilihanSiswa === null) {
+                alert("Silakan pilih jawaban terlebih dahulu!");
+                return;
+            }
+
+            sudahMenjawab = true;
+
+            const soal = daftarSoal[nomorSekarang];
+            const tombolPilihan =
+                document.querySelectorAll(".pilihan-kuis");
+
+            if (pilihanSiswa === soal.jawaban) {
+                jumlahBenar++;
+                tombolPilihan[pilihanSiswa].classList.add("jawaban-benar");
+            } else {
+                tombolPilihan[pilihanSiswa].classList.add("jawaban-salah");
+                tombolPilihan[soal.jawaban].classList.add("jawaban-benar");
+            }
+
+            tombolPilihan.forEach(tombol => {
+                tombol.disabled = true;
+            });
+
+            const pembahasan = document.getElementById("pembahasan");
+
+            pembahasan.innerHTML =
+                `<strong>Pembahasan:</strong><br>${soal.pembahasan}`;
+
+            pembahasan.hidden = false;
+
+            document.getElementById("tombol-periksa").hidden = true;
+
+            const tombolBerikutnya =
+                document.getElementById("tombol-berikutnya");
+
+            tombolBerikutnya.hidden = false;
+
+            tombolBerikutnya.textContent =
+                nomorSekarang === daftarSoal.length - 1
+                    ? "Lihat Hasil →"
+                    : "Soal Berikutnya →";
+        }
+
+        function soalBerikutnya() {
+            if (!sudahMenjawab) return;
+
+            if (nomorSekarang < daftarSoal.length - 1) {
+                nomorSekarang++;
+                tampilkanSoal();
+            } else {
+                tampilkanHasil();
+            }
+        }
+
+        function tampilkanHasil() {
+            document.querySelector(".area-kuis").hidden = true;
+
+            const nilai = jumlahBenar * 10;
+
+            document.getElementById("hasil-akhir").hidden = false;
+            document.getElementById("nilai-akhir").textContent =
+                `Nilai kamu: ${nilai}`;
+
+            document.getElementById("jumlah-benar").textContent =
+                `Jawaban benar: ${jumlahBenar} dari ${daftarSoal.length} soal.`;
+
+            let pesan = "";
+
+            if (nilai >= 80) {
+                pesan = "Hebat! Kamu sudah memahami materi Himpunan dengan baik! 🌟";
+            } else if (nilai >= 60) {
+                pesan = "Bagus! Terus belajar agar pemahamanmu semakin meningkat! 💗";
+            } else {
+                pesan = "Jangan menyerah! Pelajari kembali materi dan coba lagi, ya! 🌷";
+            }
+
+            document.getElementById("pesan-hasil").textContent = pesan;
+
+            window.scrollTo(0, 0);
+        }
+
+        function ulangLatihan() {
+            nomorSekarang = 0;
+            jumlahBenar = 0;
+            sudahMenjawab = false;
+            pilihanSiswa = null;
+
+            document.getElementById("hasil-akhir").hidden = true;
+            document.querySelector(".area-kuis").hidden = false;
+
+            tampilkanSoal();
+        }
+
+        tampilkanSoal();
+    </script>
+
+</body>
+
+</html>
